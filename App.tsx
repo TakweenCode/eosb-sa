@@ -272,7 +272,7 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+    <div className="min-h-screen flex flex-col overflow-x-clip bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
       {/* Compact Sticky Top Bar (<= 56px height for mobile 15% sticky budget) */}
       <header className="sticky top-0 z-30 h-14 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 print:hidden">
         <div className="container mx-auto px-4 max-w-6xl h-full flex items-center justify-between gap-4">
@@ -401,7 +401,7 @@ const App: React.FC = () => {
             }`}
           >
             {/* Section 1: Service & Salary */}
-            <section className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <section className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden sm:overflow-visible">
               <div className="flex items-center gap-3 mb-5 sm:mb-6">
                 <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 rounded-xl border border-emerald-100 dark:border-emerald-900/50">
                   <Calendar className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
@@ -412,30 +412,43 @@ const App: React.FC = () => {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                     <span>تاريخ بدء العمل</span>
                     <HelpTooltip content={HELP_TEXT.startDate} />
                   </label>
-                  <input
-                    type="date"
-                    className="w-full min-h-[48px] text-base bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                  />
+                  <div className="relative w-full min-w-0 overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 transition-colors">
+                    {!startDate && (
+                      <span className="pointer-events-none absolute inset-y-0 right-3.5 left-3.5 flex items-center text-sm text-slate-400 dark:text-slate-500 peer-focus:hidden">
+                        اختر تاريخ بدء العمل
+                      </span>
+                    )}
+                    <input
+                      type="date"
+                      className={`peer relative z-10 block w-full max-w-full min-w-0 min-h-[48px] text-base bg-transparent border-0 px-3.5 py-2.5 outline-none appearance-none ${
+                        !startDate
+                          ? 'text-transparent focus:text-slate-900 dark:focus:text-slate-100'
+                          : 'text-slate-900 dark:text-slate-100'
+                      }`}
+                      value={startDate}
+                      onChange={(e) => setStartDate(e.target.value)}
+                    />
+                  </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                     <span>تاريخ انتهاء العمل</span>
                     <HelpTooltip content={HELP_TEXT.endDate} />
                   </label>
-                  <input
-                    type="date"
-                    className="w-full min-h-[48px] text-base bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition-colors"
-                    value={endDate}
-                    onChange={(e) => setEndDate(e.target.value)}
-                  />
+                  <div className="relative w-full min-w-0 overflow-hidden rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus-within:ring-2 focus-within:ring-emerald-500 focus-within:border-emerald-500 transition-colors">
+                    <input
+                      type="date"
+                      className="relative z-10 block w-full max-w-full min-w-0 min-h-[48px] text-base bg-transparent border-0 text-slate-900 dark:text-slate-100 px-3.5 py-2.5 outline-none appearance-none"
+                      value={endDate}
+                      onChange={(e) => setEndDate(e.target.value)}
+                    />
+                  </div>
                 </div>
 
                 {isInvalidDateRange && (
@@ -445,7 +458,7 @@ const App: React.FC = () => {
                   </div>
                 )}
 
-                <div className="sm:col-span-2 space-y-1.5">
+                <div className="sm:col-span-2 space-y-1.5 min-w-0">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                     <span>الراتب الأساسي</span>
                     <HelpTooltip content={HELP_TEXT.basicSalary} />
@@ -466,7 +479,7 @@ const App: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                     <span>بدل السكن</span>
                     <HelpTooltip content={HELP_TEXT.housing} />
@@ -487,7 +500,7 @@ const App: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 min-w-0">
                   <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                     <span>بدلات أخرى</span>
                     <HelpTooltip content={HELP_TEXT.otherAllowances} />
@@ -511,7 +524,7 @@ const App: React.FC = () => {
             </section>
 
             {/* Section 2: Contract Context */}
-            <section className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <section className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden sm:overflow-visible">
               <div className="flex items-center gap-3 mb-5 sm:mb-6">
                 <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 rounded-xl border border-emerald-100 dark:border-emerald-900/50">
                   <FileText className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
@@ -558,9 +571,9 @@ const App: React.FC = () => {
                     <span>سبب انتهاء العلاقة التعاقدية</span>
                     <HelpTooltip content={HELP_TEXT.reason} />
                   </label>
-                  <div className="relative">
+                  <div className="relative min-w-0">
                     <select
-                      className="w-full min-h-[48px] text-base bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl pr-3.5 pl-10 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none transition-colors font-medium appearance-none"
+                      className="w-full max-w-full min-w-0 min-h-[48px] text-base bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-slate-100 rounded-xl pr-3.5 pl-10 py-2.5 focus:ring-2 focus:ring-emerald-500 outline-none transition-colors font-medium appearance-none truncate"
                       value={terminationReason}
                       onChange={(e) => setTerminationReason(e.target.value as TerminationReason)}
                     >
@@ -655,7 +668,7 @@ const App: React.FC = () => {
             </section>
 
             {/* Section 3: Balances & Deductions */}
-            <section className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+            <section className="bg-white dark:bg-slate-900 p-5 sm:p-7 rounded-2xl sm:rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden sm:overflow-visible">
               <div className="flex items-center gap-3 mb-5 sm:mb-6">
                 <div className="p-2.5 bg-emerald-50 dark:bg-emerald-950/60 rounded-xl border border-emerald-100 dark:border-emerald-900/50">
                   <ClipboardList className="w-5 h-5 text-emerald-700 dark:text-emerald-400" />
@@ -667,7 +680,7 @@ const App: React.FC = () => {
 
               <div className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5 min-w-0">
                     <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                       <span>رصيد الإجازات بالأيام</span>
                       <HelpTooltip content={HELP_TEXT.unpaidLeaveDays} />
@@ -683,7 +696,7 @@ const App: React.FC = () => {
                     />
                   </div>
 
-                  <div className="space-y-1.5">
+                  <div className="space-y-1.5 min-w-0">
                     <div className="flex items-center justify-between gap-2">
                       <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
                         <span>أيام عمل غير مدفوعة</span>
@@ -1264,7 +1277,7 @@ const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="mt-12 border-t border-slate-200 dark:border-slate-800 py-8 text-center print:hidden">
+      <footer className="mt-12 border-t border-slate-200 dark:border-slate-800 pt-8 pb-24 sm:pb-10 text-center print:hidden">
         <div className="container mx-auto px-4 space-y-2">
           <p className="text-slate-500 dark:text-slate-400 text-sm font-medium">
             © {new Date().getFullYear()} حاسبة تصفية الحقوق · المملكة العربية السعودية
